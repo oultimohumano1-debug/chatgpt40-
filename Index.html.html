@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT 40+ | Curso Gratuito</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #2D6A4F;
+  --verde-claro: #40916C;
+  --verde-suave: #D8F3DC;
+  --dourado: #F4A261;
+  --dourado-escuro: #E76F51;
+  --creme: #FEFAE0;
+  --cinza-bg: #141414;
+  --cinza-card: #1f1f1f;
+  --cinza-hover: #2a2a2a;
+  --texto: #1B1B1B;
+  --texto-suave: #666;
+  --branco: #ffffff;
+  --fonte: 'Calibri','Carlito',sans-serif;
+  --serif: 'Playfair Display', serif;
+  --raio: 14px;
+  --sombra: 0 4px 24px rgba(0,0,0,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--fonte); background: var(--creme); color: var(--texto); min-height: 100vh; }
+
+/* TOPO */
+.topo {
+  background: var(--verde);
+  color: white;
+  padding: 15px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.topo-logo { font-family: var(--serif); font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+.topo-logo span { color: var(--dourado); }
+.topo-usuario { font-size: 14px; opacity: 0.85; display: none; }
+.topo-usuario.visivel { display: block; }
+
+/* TELAS */
+.tela { display: none; }
+.tela.ativa { display: block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+/* ===== LANDING ===== */
+.hero {
+  background: linear-gradient(160deg, var(--verde) 0%, #1b4332 100%);
+  color: white;
+  padding: 70px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(244,162,97,0.2);
+  border: 1px solid rgba(244,162,97,0.5);
+  border-radius: 99px;
+  padding: 6px 20px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  color: var(--dourado);
+  position: relative;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 18px;
+  position: relative;
+}
+.hero h1 span { color: var(--dourado); }
+.hero-desc {
+  font-size: 18px;
+  opacity: 0.9;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  line-height: 1.65;
+  position: relative;
+}
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 50px;
+  position: relative;
+}
+.stat { text-align: center; }
+.stat-num { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--dourado); }
+.stat-label { font-size: 13px; opacity: 0.75; margin-top: 2px; }
+
+.card-cadastro {
+  background: white;
+  border-radius: 20px;
+  padding: 38px 34px;
+  max-width: 440px;
+  margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  text-align: left;
+  position: relative;
+}
+.card-cadastro h2 { font-family: var(--serif); font-size: 24px; color: var(--verde); margin-bottom: 6px; }
+.card-cadastro > p { font-size: 14px; color: var(--texto-suave); margin-bottom: 26px; }
+.campo { margin-bottom: 18px; }
+.campo label { display: block; font-size: 13px; font-weight: 600; color: var(--texto); margin-bottom: 7px; }
+.campo input {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid #e0e0e0; border-radius: 10px;
+  font-family: var(--fonte); font-size: 16px; color: var(--texto);
+  background: #fafafa; transition: border-color 0.2s; outline: none;
+}
+.campo input:focus { border-color: var(--verde-claro); background: white; }
+.wpp-wrap {
+  display: flex; align-items: center;
+  border: 1.5px solid #e0e0e0; border-radius: 10px;
+  background: #fafafa; overflow: hidden; transition: border-color 0.2s;
+}
+.wpp-wrap:focus-within { border-color: var(--verde-claro); background: white; }
+.wpp-ddi {
+  display: flex; align-items: center; gap: 6px;
+  padding: 13px 12px 13px 16px;
+  border-right: 1.5px solid #e0e0e0;
+  background: #f0f0f0; white-space: nowrap;
+  font-size: 15px; color: var(--texto-suave);
+}
+.wpp-ddi strong { color: var(--texto); }
+.wpp-wrap input {
+  border: none; background: transparent; outline: none;
+  font-family: var(--fonte); font-size: 16px; color: var(--texto);
+  padding: 13px 16px; flex: 1; width: 100%;
+}
+.btn-principal {
+  width: 100%; padding: 15px;
+  background: var(--verde); color: white; border: none;
+  border-radius: 12px; font-family: var(--fonte); font-size: 17px;
+  font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.btn-principal:hover { background: var(--verde-claro); transform: translateY(-1px); }
+.btn-principal:active { transform: scale(0.98); }
+.privacidade { text-align: center; font-size: 12px; color: #bbb; margin-top: 14px; }
+
+/* BENEFÍCIOS */
+.beneficios { padding: 60px 24px; max-width: 900px; margin: 0 auto; text-align: center; }
+.beneficios h2 { font-family: var(--serif); font-size: 30px; color: var(--verde); margin-bottom: 8px; }
+.beneficios > p { color: var(--texto-suave); margin-bottom: 40px; font-size: 16px; }
+.grid-benef { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.card-benef {
+  background: white; border-radius: var(--raio); padding: 28px 22px;
+  box-shadow: var(--sombra); text-align: left;
+  border-top: 3px solid var(--verde-suave); transition: transform 0.2s;
+}
+.card-benef:hover { transform: translateY(-4px); }
+.benef-icon { font-size: 34px; margin-bottom: 14px; }
+.card-benef h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.card-benef p { font-size: 14px; color: var(--texto-suave); line-height: 1.55; }
+
+/* ===== TRILHA NETFLIX ===== */
+.trilha-header {
+  background: linear-gradient(160deg, var(--verde) 0%, #1b4332 100%);
+  color: white; padding: 40px 28px 30px;
+}
+.trilha-header h1 { font-family: var(--serif); font-size: 28px; margin-bottom: 6px; }
+.trilha-header p { opacity: 0.85; font-size: 15px; }
+.progresso-global {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 99px; height: 8px; max-width: 400px;
+}
+.progresso-global-fill {
+  height: 100%; background: var(--dourado);
+  border-radius: 99px; transition: width 0.6s ease;
+}
+.progresso-texto { font-size: 13px; opacity: 0.8; margin-top: 7px; }
+
+.trilha-body { padding: 32px 24px 60px; max-width: 1000px; margin: 0 auto; }
+
+.modulo-bloco { margin-bottom: 44px; }
+.modulo-titulo {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+}
+.modulo-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--verde); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; flex-shrink: 0;
+}
+.modulo-info h2 { font-family: var(--serif); font-size: 20px; color: var(--texto); }
+.modulo-info p { font-size: 13px; color: var(--texto-suave); margin-top: 2px; }
+.modulo-badge {
+  margin-left: auto; background: var(--verde-suave);
+  color: var(--verde); border-radius: 99px;
+  padding: 4px 12px; font-size: 12px; font-weight: 600;
+  white-space: nowrap;
+}
+.modulo-badge.bonus { background: #FFF3E0; color: #E65100; }
+
+/* CARDS NETFLIX */
+.netflix-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.aula-card {
+  background: white; border-radius: var(--raio);
+  overflow: hidden; cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+  position: relative;
+}
+.aula-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+.aula-card.concluida { border-color: var(--verde); }
+.aula-card.bloqueada { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+.card-thumb {
+  width: 100%; aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #1b4332 0%, #2D6A4F 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.card-thumb-emoji { font-size: 42px; }
+.card-thumb-num {
+  position: absolute; top: 8px; left: 10px;
+  background: rgba(0,0,0,0.5); color: white;
+  border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600;
+}
+.card-thumb-play {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.25); opacity: 0; transition: opacity 0.2s;
+}
+.aula-card:hover .card-thumb-play { opacity: 1; }
+.play-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: white; display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.card-check {
+  position: absolute; top: 8px; right: 10px;
+  background: var(--verde); color: white;
+  border-radius: 50%; width: 26px; height: 26px;
+  display: none; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.aula-card.concluida .card-check { display: flex; }
+.card-lock {
+  position: absolute; top: 8px; right: 10px;
+  font-size: 18px;
+}
+.card-body { padding: 14px 16px 16px; }
+.card-body h3 { font-size: 14px; font-weight: 600; margin-bottom: 5px; line-height: 1.35; }
+.card-body p { font-size: 12px; color: var(--texto-suave); line-height: 1.45; }
+.card-duracao {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--texto-suave); margin-top: 8px;
+}
+
+/* ===== TELA AULA ===== */
+.aula-page { max-width: 780px; margin: 0 auto; padding: 28px 20px 60px; }
+.aula-nav {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.btn-voltar {
+  background: none; border: 1.5px solid #ddd; border-radius: 10px;
+  padding: 8px 16px; font-family: var(--fonte); font-size: 14px;
+  cursor: pointer; color: var(--texto-suave); transition: all 0.2s;
+}
+.btn-voltar:hover { border-color: var(--verde); color: var(--verde); }
+.aula-breadcrumb { font-size: 13px; color: var(--texto-suave); }
+.aula-breadcrumb strong { color: var(--verde); }
+
+/* PLAYER */
+.video-container {
+  width: 100%; aspect-ratio: 16/9;
+  background: #000; border-radius: var(--raio);
+  overflow: hidden; margin-bottom: 28px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  position: relative;
+}
+.video-container iframe { width: 100%; height: 100%; border: none; }
+.video-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1b4332, #2D6A4F);
+  color: white; gap: 16px; padding: 30px; text-align: center;
+}
+.video-placeholder .emoji-big { font-size: 56px; }
+.video-placeholder h3 { font-family: var(--serif); font-size: 20px; }
+.video-placeholder p { font-size: 14px; opacity: 0.8; max-width: 340px; line-height: 1.5; }
+.video-placeholder .badge-em-breve {
+  background: var(--dourado); color: white;
+  border-radius: 99px; padding: 6px 18px; font-size: 13px; font-weight: 600;
+}
+
+.aula-titulo { font-family: var(--serif); font-size: 28px; color: var(--verde); margin-bottom: 6px; }
+.aula-sub { font-size: 15px; color: var(--texto-suave); margin-bottom: 26px; line-height: 1.5; }
+
+.aula-conteudo {
+  background: white; border-radius: var(--raio);
+  padding: 32px; box-shadow: var(--sombra);
+  margin-bottom: 24px; line-height: 1.8; font-size: 16px;
+}
+.aula-conteudo h3 {
+  font-family: var(--serif); font-size: 20px; color: var(--verde);
+  margin: 28px 0 12px;
+}
+.aula-conteudo h3:first-child { margin-top: 0; }
+.aula-conteudo p { margin-bottom: 14px; }
+.aula-conteudo ul { padding-left: 22px; margin-bottom: 14px; }
+.aula-conteudo ul li { margin-bottom: 9px; }
+.destaque {
+  background: var(--verde-suave); border-left: 4px solid var(--verde);
+  border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 22px 0; font-size: 15px;
+}
+.exemplo {
+  background: #FFF8F0; border: 1px solid #FFD9B0;
+  border-radius: 10px; padding: 16px 20px; margin: 20px 0; font-size: 15px;
+}
+.exemplo strong { color: var(--dourado-escuro); display: block; margin-bottom: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.prompt-box {
+  background: #1e1e2e; color: #cdd6f4;
+  border-radius: 10px; padding: 18px 20px; margin: 20px 0;
+  font-family: 'Courier New', monospace; font-size: 14px;
+  line-height: 1.65; position: relative;
+}
+.prompt-label {
+  position: absolute; top: -10px; left: 14px;
+  background: var(--verde); color: white;
+  border-radius: 99px; padding: 2px 12px; font-size: 11px;
+  font-family: var(--fonte); font-weight: 600; letter-spacing: 0.5px;
+}
+
+/* QUIZ */
+.quiz-card {
+  background: white; border-radius: var(--raio);
+  padding: 28px; box-shadow: var(--sombra); margin-bottom: 20px;
+}
+.quiz-card h3 { font-family: var(--serif); font-size: 20px; margin-bottom: 18px; }
+.quiz-op {
+  display: block; width: 100%; text-align: left;
+  padding: 14px 18px; margin-bottom: 10px;
+  border: 1.5px solid #e0e0e0; border-radius: 10px;
+  background: #fafafa; font-family: var(--fonte); font-size: 15px;
+  cursor: pointer; transition: all 0.2s; color: var(--texto);
+}
+.quiz-op:hover { border-color: var(--verde-claro); background: var(--verde-suave); }
+.quiz-op.correta { border-color: var(--verde); background: #d8f3dc; color: var(--verde); font-weight: 600; }
+.quiz-op.errada { border-color: #e63946; background: #ffe0e3; color: #c1121f; }
+.quiz-feedback {
+  padding: 14px 18px; border-radius: 10px;
+  font-size: 15px; margin-top: 14px; display: none;
+}
+.quiz-feedback.acerto { background: #d8f3dc; color: var(--verde); border: 1px solid var(--verde-claro); display: block; }
+.quiz-feedback.erro { background: #ffe0e3; color: #c1121f; border: 1px solid #e63946; display: block; }
+
+.btn-proximo {
+  width: 100%; padding: 15px;
+  background: var(--dourado-escuro); color: white; border: none;
+  border-radius: 12px; font-family: var(--fonte); font-size: 17px;
+  font-weight: 600; cursor: pointer; transition: all 0.2s; display: none;
+}
+.btn-proximo:hover { background: var(--dourado); transform: translateY(-1px); }
+.btn-proximo.visivel { display: block; }
+
+/* CONCLUSÃO */
+.conclusao-wrap { max-width: 580px; margin: 0 auto; padding: 50px 24px 60px; text-align: center; }
+.trofeu { font-size: 80px; margin-bottom: 22px; animation: bounce 1s ease; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+.conclusao-wrap h1 { font-family: var(--serif); font-size: 36px; color: var(--verde); margin-bottom: 14px; }
+.conclusao-wrap > p { color: var(--texto-suave); font-size: 16px; margin-bottom: 32px; line-height: 1.65; }
+.card-oferta {
+  background: var(--verde); color: white;
+  border-radius: 20px; padding: 38px 32px;
+  box-shadow: 0 8px 40px rgba(45,106,79,0.3);
+}
+.card-oferta h2 { font-family: var(--serif); font-size: 26px; margin-bottom: 12px; }
+.card-oferta > p { font-size: 16px; opacity: 0.9; margin-bottom: 26px; }
+.lista-oferta { text-align: left; list-style: none; margin-bottom: 28px; }
+.lista-oferta li { padding: 9px 0; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.lista-oferta li:last-child { border: none; }
+.lista-oferta li::before { content: "✓ "; color: var(--dourado); font-weight: 700; }
+.btn-cta {
+  width: 100%; padding: 17px;
+  background: var(--dourado-escuro); color: white; border: none;
+  border-radius: 12px; font-family: var(--fonte); font-size: 18px;
+  font-weight: 700; cursor: pointer; transition: all 0.2s;
+}
+.btn-cta:hover { background: var(--dourado); transform: scale(1.02); }
+
+@media(max-width:600px) {
+  .stats { gap: 24px; }
+  .netflix-row { grid-template-columns: repeat(2, 1fr); }
+  .card-cadastro { padding: 28px 20px; }
+  .aula-conteudo { padding: 22px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topo">
+  <div class="topo-logo">ChatGPT<span> 40+</span></div>
+  <div class="topo-usuario" id="topoUsuario"></div>
+</div>
+
+<!-- ===== LANDING ===== -->
+<div class="tela ativa" id="tela-landing">
+  <div class="hero">
+    <div class="hero-badge">🎓 Curso 100% Gratuito</div>
+    <h1>Aprenda <span>ChatGPT</span><br>do zero, com calma</h1>
+    <p class="hero-desc">Para quem tem mais de 40 anos e quer dominar a inteligência artificial no dia a dia — sem complicação, sem pressa.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Módulos</div></div>
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">Aulas</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratuito</div></div>
+    </div>
+    <div class="card-cadastro">
+      <h2>Comece agora, é grátis</h2>
+      <p>Cadastre-se para acessar todos os módulos</p>
+      <div class="campo">
+        <label>Seu nome</label>
+        <input type="text" id="inputNome" placeholder="Como prefere ser chamado(a)?">
+      </div>
+      <div class="campo">
+        <label>WhatsApp</label>
+        <div class="wpp-wrap" id="wrapWpp">
+          <div class="wpp-ddi">🇧🇷 <strong>+55</strong></div>
+          <input type="tel" id="inputWhatsapp" placeholder="(11) 9 9999-9999" maxlength="16"
+            oninput="mascaraWpp(this)"
+            onfocus="document.getElementById('wrapWpp').style.borderColor='var(--verde-claro)'"
+            onblur="document.getElementById('wrapWpp').style.borderColor='#e0e0e0'">
+        </div>
+      </div>
+      <button class="btn-principal" id="btnCadastro" onclick="iniciarCurso()">Quero aprender agora →</button>
+      <p class="privacidade">🔒 Seus dados estão seguros. Não enviamos spam.</p>
+    </div>
+  </div>
+
+  <div class="beneficios">
+    <h2>O que você vai aprender</h2>
+    <p>4 módulos completos, do básico ao avançado</p>
+    <div class="grid-benef">
+      <div class="card-benef"><div class="benef-icon">🧠</div><h3>Fundamentos da IA</h3><p>O que é, como funciona e por que está mudando o mundo.</p></div>
+      <div class="card-benef"><div class="benef-icon">🛠️</div><h3>Ferramentas do ChatGPT</h3><p>Domine todos os recursos: imagens, voz, plugins e muito mais.</p></div>
+      <div class="card-benef"><div class="benef-icon">✍️</div><h3>A Arte do Prompt</h3><p>Aprenda a fazer as perguntas certas para ter as melhores respostas.</p></div>
+      <div class="card-benef"><div class="benef-icon">⭐</div><h3>Casos Práticos</h3><p>Situações reais do dia a dia onde a IA vai facilitar sua vida.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRILHA NETFLIX ===== -->
+<div class="tela" id="tela-trilha">
+  <div class="trilha-header">
+    <h1 id="trilhaOla">Bem-vindo(a)!</h1>
+    <p>Continue de onde parou. Seu progresso está salvo.</p>
+    <div class="progresso-global">
+      <div class="progresso-global-fill" id="progFill" style="width:0%"></div>
+    </div>
+    <div class="progresso-texto" id="progTexto">0 de 12 aulas concluídas</div>
+  </div>
+  <div class="trilha-body" id="trilhaBody"></div>
+</div>
+
+<!-- ===== TELA AULA ===== -->
+<div class="tela" id="tela-aula">
+  <div class="aula-page">
+    <div class="aula-nav">
+      <button class="btn-voltar" onclick="voltarTrilha()">← Voltar</button>
+      <span class="aula-breadcrumb" id="aulaBreadcrumb"></span>
+    </div>
+    <div class="video-container" id="videoContainer"></div>
+    <h1 class="aula-titulo" id="aulaTitulo"></h1>
+    <p class="aula-sub" id="aulaSub"></p>
+    <div class="aula-conteudo" id="aulaConteudo"></div>
+    <div class="quiz-card" id="quizCard">
+      <h3 id="quizPergunta"></h3>
+      <div id="quizOpcoes"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+    <button class="btn-proximo" id="btnProximo" onclick="proximaAula()">Próxima aula →</button>
+  </div>
+</div>
+
+<!-- ===== CONCLUSÃO ===== -->
+<div class="tela" id="tela-conclusao">
+  <div class="conclusao-wrap">
+    <div class="trofeu">🏆</div>
+    <h1 id="concTitulo">Parabéns!</h1>
+    <p>Você concluiu todos os módulos do curso ChatGPT 40+.<br>Agora você domina a inteligência artificial no dia a dia!</p>
+    <div class="card-oferta">
+      <h2>Quer ir mais longe?</h2>
+      <p>Junte-se ao grupo exclusivo e continue evoluindo</p>
+      <ul class="lista-oferta">
+        <li>Aulas avançadas toda semana</li>
+        <li>Grupo exclusivo no WhatsApp</li>
+        <li>Dúvidas respondidas ao vivo</li>
+        <li>Biblioteca de prompts prontos</li>
+        <li>Suporte personalizado</li>
+      </ul>
+      <button class="btn-cta" onclick="irWhatsApp()">Entrar no grupo gratuito →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== CONTEÚDO =====
+const modulos = [
+  {
+    titulo: "Módulo 1 — Fundamentos da IA",
+    descricao: "Entenda o que é o ChatGPT e como ele funciona",
+    bonus: false,
+    aulas: [
+      {
+        titulo: "O que é Inteligência Artificial?",
+        sub: "Desmistificando a tecnologia que está transformando o mundo",
+        emoji: "🤖",
+        duracao: "8 min",
+        videoId: "", // Cole aqui o ID do YouTube ex: "dQw4w9WgXcQ"
+        conteudo: `
+          <h3>IA não é ficção científica</h3>
+          <p>Você já pediu uma sugestão ao Google, usou o corretor do celular ou recebeu uma recomendação do Netflix? Tudo isso já é Inteligência Artificial funcionando para você.</p>
+          <p>A IA é simplesmente um programa de computador que <strong>aprende com exemplos</strong> e consegue tomar decisões ou gerar respostas de forma parecida com um ser humano.</p>
+          <div class="destaque">💡 Pense assim: assim como uma criança aprende a reconhecer um gato vendo muitas fotos de gatos, a IA aprendeu a escrever lendo bilhões de textos.</div>
+          <h3>O que o ChatGPT sabe fazer</h3>
+          <ul>
+            <li>Responder perguntas de qualquer assunto</li>
+            <li>Escrever textos, e-mails e mensagens</li>
+            <li>Resumir documentos longos</li>
+            <li>Criar histórias, poemas e roteiros</li>
+            <li>Ajudar com cálculos e planilhas</li>
+            <li>Traduzir para qualquer idioma</li>
+          </ul>
+          <div class="exemplo"><strong>📌 Curiosidade</strong>O ChatGPT foi lançado em novembro de 2022 e chegou a 100 milhões de usuários em apenas 2 meses — o app de crescimento mais rápido da história.</div>
+        `,
+        quiz: { pergunta: "A Inteligência Artificial aprende de forma parecida com:", opcoes: ["Uma calculadora fazendo contas","Uma criança aprendendo com exemplos e experiências","Um relógio marcando o tempo","Um televisor exibindo imagens"], correta: 1, ok: "✅ Exato! A IA aprende a partir de grandes quantidades de exemplos, assim como nós aprendemos com a experiência.", err: "❌ A IA aprende a partir de exemplos e dados — bem parecido com como os humanos aprendem através da experiência." }
+      },
+      {
+        titulo: "Como acessar e criar sua conta",
+        sub: "Passo a passo para entrar no ChatGPT hoje mesmo",
+        emoji: "🔑",
+        duracao: "6 min",
+        videoId: "",
+        conteudo: `
+          <h3>Acessando o ChatGPT</h3>
+          <p>Você precisa apenas de um celular ou computador com internet. Sem instalar nada complicado!</p>
+          <ul>
+            <li>Abra o navegador (Chrome, Safari, Firefox)</li>
+            <li>Digite <strong>chat.openai.com</strong></li>
+            <li>Clique em <strong>"Sign up"</strong> para criar conta gratuita</li>
+            <li>Use seu e-mail ou entre com a conta Google</li>
+          </ul>
+          <div class="destaque">📱 No celular: baixe o app <strong>ChatGPT</strong> direto na loja (App Store ou Play Store). É gratuito e oficial.</div>
+          <h3>Versão gratuita x paga</h3>
+          <p>A versão <strong>gratuita</strong> já é excelente para o dia a dia. A versão paga (ChatGPT Plus, ~R$100/mês) dá acesso a recursos extras como geração de imagens e velocidade maior — mas não é necessária para começar.</p>
+          <div class="exemplo"><strong>✅ Dica</strong>Use seu e-mail do Gmail para criar a conta — o processo é mais rápido e você não precisa criar uma nova senha.</div>
+        `,
+        quiz: { pergunta: "Para usar o ChatGPT gratuito, o que você precisa?", opcoes: ["Pagar uma mensalidade","Baixar um programa especial no computador","Um e-mail para criar a conta gratuita","Um computador novo e potente"], correta: 2, ok: "✅ Correto! Só um e-mail já é suficiente para criar sua conta gratuita.", err: "❌ O ChatGPT tem versão 100% gratuita. Você só precisa de um e-mail para se cadastrar." }
+      },
+      {
+        titulo: "Conhecendo a interface",
+        sub: "Aprenda a se localizar na tela do ChatGPT",
+        emoji: "🖥️",
+        duracao: "7 min",
+        videoId: "",
+        conteudo: `
+          <h3>A tela principal</h3>
+          <p>Quando você entrar, vai ver uma tela simples com uma caixinha no centro ou na parte de baixo. É ali que você digita suas mensagens — chamadas de <strong>prompts</strong>.</p>
+          <h3>Principais elementos da tela</h3>
+          <ul>
+            <li><strong>Caixa de texto</strong> — onde você digita sua pergunta ou pedido</li>
+            <li><strong>Histórico</strong> — barra lateral com suas conversas anteriores</li>
+            <li><strong>Nova conversa</strong> — botão para começar do zero</li>
+            <li><strong>Modelo</strong> — no topo você pode ver qual versão está usando (GPT-3.5, GPT-4, etc.)</li>
+          </ul>
+          <div class="destaque">💡 Cada conversa começa do zero. O ChatGPT não lembra de uma conversa para outra, a menos que você repita o contexto.</div>
+          <div class="exemplo"><strong>📌 Dica prática</strong>Se você fechar e abrir o app, suas conversas ficam salvas no histórico. Você pode continuar de onde parou clicando nelas.</div>
+        `,
+        quiz: { pergunta: "Como se chama a mensagem que você digita para o ChatGPT?", opcoes: ["Comando","Prompt","Código","Instrução"], correta: 1, ok: "✅ Isso mesmo! A mensagem que você envia ao ChatGPT se chama 'prompt'. Aprender a fazer bons prompts é o segredo do curso!", err: "❌ A mensagem que você envia ao ChatGPT se chama 'prompt'. Você vai aprender a criar prompts poderosos neste curso!" }
+      }
+    ]
+  },
+  {
+    titulo: "Módulo 2 — Ferramentas do ChatGPT",
+    descricao: "Domine todos os recursos disponíveis na plataforma",
+    bonus: false,
+    aulas: [
+      {
+        titulo: "DALL-E: criando imagens com IA",
+        sub: "Gere ilustrações, fotos e artes apenas descrevendo o que quer ver",
+        emoji: "🎨",
+        duracao: "10 min",
+        videoId: "",
+        conteudo: `
+          <h3>O que é o DALL-E?</h3>
+          <p>O DALL-E é uma ferramenta de geração de imagens integrada ao ChatGPT. Você descreve o que quer ver em texto, e a IA cria a imagem para você em segundos.</p>
+          <div class="destaque">🎨 Disponível no plano pago (ChatGPT Plus). Na versão gratuita você pode usar o <strong>Bing Image Creator</strong> que usa a mesma tecnologia, também de graça.</div>
+          <h3>Como usar</h3>
+          <p>Simplesmente peça ao ChatGPT para criar uma imagem descrevendo o que você quer:</p>
+          <div class="prompt-box"><span class="prompt-label">PROMPT</span>"Crie uma imagem de um jardim florido no estilo aquarela, com rosas vermelhas e borboletas coloridas, luz suave de manhã cedo."</div>
+          <h3>Usos práticos</h3>
+          <ul>
+            <li>Criar cartões de aniversário personalizados</li>
+            <li>Ilustrações para posts nas redes sociais</li>
+            <li>Imagens decorativas para casa ou trabalho</li>
+            <li>Retratos artísticos da família</li>
+          </ul>
+          <div class="exemplo"><strong>💡 Dica</strong>Quanto mais detalhes você der na descrição (cores, estilo, iluminação, ambiente), mais a imagem vai ficar do jeito que você imaginou.</div>
+        `,
+        quiz: { pergunta: "O DALL-E é uma ferramenta que:", opcoes: ["Faz chamadas de voz por IA","Cria imagens a partir de descrições em texto","Traduz documentos automaticamente","Gera planilhas financeiras"], correta: 1, ok: "✅ Exato! O DALL-E transforma suas descrições em texto em imagens reais geradas por IA.", err: "❌ O DALL-E é a ferramenta de geração de imagens do ChatGPT — você descreve, ele cria!" }
+      },
+      {
+        titulo: "Modo voz e conversas por áudio",
+        sub: "Use o ChatGPT sem digitar — só falando",
+        emoji: "🎙️",
+        duracao: "8 min",
+        videoId: "",
+        conteudo: `
+          <h3>Falar é mais fácil que digitar</h3>
+          <p>Para quem tem dificuldade em digitar ou prefere conversar, o ChatGPT tem um <strong>modo de voz</strong> incrível. Você fala, ele entende, responde em voz alta e você pode continuar conversando normalmente.</p>
+          <h3>Como ativar</h3>
+          <ul>
+            <li>No aplicativo do celular, toque no <strong>ícone de fone de ouvido</strong> ou microfone</li>
+            <li>Aguarde a tela mudar para o modo de voz</li>
+            <li>Comece a falar normalmente, como uma conversa</li>
+            <li>O ChatGPT vai responder em voz alta também</li>
+          </ul>
+          <div class="destaque">🎙️ O modo de voz avançado (que realmente conversa como um humano) está disponível no plano Plus. A versão gratuita permite ditado por voz para texto.</div>
+          <h3>Usos práticos</h3>
+          <ul>
+            <li>Fazer perguntas enquanto cozinha ou dirige</li>
+            <li>Praticar conversação em outros idiomas</li>
+            <li>Ditar textos e e-mails sem digitar</li>
+            <li>Companhia para conversas e reflexões</li>
+          </ul>
+        `,
+        quiz: { pergunta: "O modo voz do ChatGPT permite que você:", opcoes: ["Faça ligações para outras pessoas","Converse com a IA falando, sem precisar digitar","Grave músicas com inteligência artificial","Assista vídeos gerados por IA"], correta: 1, ok: "✅ Correto! O modo voz permite uma conversa natural com o ChatGPT sem precisar digitar nada.", err: "❌ O modo voz permite falar com o ChatGPT como se fosse uma conversa normal, sem precisar digitar." }
+      },
+      {
+        titulo: "Análise de arquivos e imagens",
+        sub: "Envie documentos, fotos e PDFs para o ChatGPT analisar",
+        emoji: "📎",
+        duracao: "9 min",
+        videoId: "",
+        conteudo: `
+          <h3>O ChatGPT pode ver e ler</h3>
+          <p>Você pode enviar arquivos e imagens para o ChatGPT analisar. Ele consegue ler PDFs, planilhas, imagens e muito mais.</p>
+          <h3>O que você pode enviar</h3>
+          <ul>
+            <li><strong>PDFs e documentos</strong> — contratos, receitas médicas, manuais</li>
+            <li><strong>Fotos</strong> — ele descreve o que vê, lê texto nas imagens</li>
+            <li><strong>Planilhas</strong> — analisa dados e responde perguntas sobre eles</li>
+            <li><strong>Prints de tela</strong> — interpreta o que está na sua tela</li>
+          </ul>
+          <div class="destaque">📋 Exemplo real: fotografe uma receita médica manuscrita e peça ao ChatGPT para explicar os medicamentos prescritos em linguagem simples.</div>
+          <h3>Como enviar</h3>
+          <p>Na caixa de texto, clique no ícone de <strong>clipe 📎</strong> ou câmera, selecione o arquivo ou tire uma foto, e depois escreva sua pergunta sobre ele.</p>
+          <div class="exemplo"><strong>💡 Uso prático</strong>Fotografe a conta de luz e peça: "Explique esta conta para mim e diga se o consumo está normal para uma casa com 3 pessoas."</div>
+        `,
+        quiz: { pergunta: "Qual destes você PODE enviar para o ChatGPT analisar?", opcoes: ["Arquivo de música MP3","PDF de um contrato","Programa de televisão","Aplicativo instalado no celular"], correta: 1, ok: "✅ Isso mesmo! O ChatGPT consegue ler e analisar PDFs, imagens, planilhas e documentos de texto.", err: "❌ O ChatGPT analisa documentos como PDFs, imagens e planilhas. Experimente enviar uma conta ou receita médica!" }
+      }
+    ]
+  },
+  {
+    titulo: "Módulo 3 — A Arte do Prompt",
+    descricao: "Aprenda a fazer as perguntas certas para as melhores respostas",
+    bonus: false,
+    aulas: [
+      {
+        titulo: "O que é um prompt e por que importa",
+        sub: "Entenda por que a forma como você pergunta muda tudo",
+        emoji: "✍️",
+        duracao: "8 min",
+        videoId: "",
+        conteudo: `
+          <h3>Prompt é a sua pergunta</h3>
+          <p>Prompt é o nome técnico para a mensagem que você envia ao ChatGPT. Pode ser uma pergunta, um pedido, uma instrução — qualquer coisa que você digita para iniciar ou continuar uma conversa.</p>
+          <div class="destaque">🎯 A qualidade da resposta depende diretamente da qualidade do prompt. Um prompt vago = resposta vaga. Um prompt detalhado = resposta poderosa.</div>
+          <h3>A diferença na prática</h3>
+          <div class="prompt-box"><span class="prompt-label">PROMPT FRACO</span>"Me ajuda com um texto."</div>
+          <div class="prompt-box"><span class="prompt-label">PROMPT FORTE</span>"Escreva uma mensagem de feliz aniversário para minha irmã que está completando 60 anos. Ela adora jardinagem e viagens. Tom carinhoso e com um toque de humor. Máximo 5 linhas."</div>
+          <h3>Os 4 elementos de um bom prompt</h3>
+          <ul>
+            <li><strong>Contexto</strong> — quem é você, qual a situação</li>
+            <li><strong>Tarefa</strong> — o que você quer que o ChatGPT faça</li>
+            <li><strong>Formato</strong> — como quer receber a resposta (lista, texto, tabela)</li>
+            <li><strong>Tom</strong> — formal, informal, simples, técnico</li>
+          </ul>
+        `,
+        quiz: { pergunta: "Qual é o prompt mais eficiente?", opcoes: ["\"Escreve algo\"","\"Preciso de ajuda\"","\"Escreva um e-mail formal pedindo orçamento para pintura de apartamento de 80m², para uma empresa de Uberlândia\"","\"E-mail\""], correta: 2, ok: "✅ Perfeito! Quanto mais contexto e detalhes você der, mais útil e precisa será a resposta.", err: "❌ Prompts detalhados geram respostas muito melhores. A opção com contexto completo é sempre a mais eficiente." }
+      },
+      {
+        titulo: "Técnicas avançadas de prompt",
+        sub: "Estratégias que os especialistas usam para extrair o máximo da IA",
+        emoji: "🧠",
+        duracao: "12 min",
+        videoId: "",
+        conteudo: `
+          <h3>Técnica 1 — Dê um papel ao ChatGPT</h3>
+          <p>Dizer ao ChatGPT qual "papel" ele deve assumir melhora muito as respostas.</p>
+          <div class="prompt-box"><span class="prompt-label">EXEMPLO</span>"Você é um nutricionista especializado em alimentação para maiores de 50 anos. Me dê um cardápio semanal saudável e saboroso."</div>
+          <h3>Técnica 2 — Peça passo a passo</h3>
+          <p>Para tarefas complexas, peça ao ChatGPT para pensar em etapas.</p>
+          <div class="prompt-box"><span class="prompt-label">EXEMPLO</span>"Me explique passo a passo como configurar o WhatsApp Business, como se eu nunca tivesse usado antes."</div>
+          <h3>Técnica 3 — Defina o público</h3>
+          <p>Dizer para quem é a explicação ajuda o ChatGPT a calibrar a linguagem.</p>
+          <div class="prompt-box"><span class="prompt-label">EXEMPLO</span>"Explique o que é Pix para uma pessoa de 70 anos que nunca usou internet banking. Use linguagem simples, sem termos técnicos."</div>
+          <h3>Técnica 4 — Itere e melhore</h3>
+          <p>Se a resposta não ficou boa, não desista! Peça para melhorar:</p>
+          <ul>
+            <li>"Pode simplificar mais?"</li>
+            <li>"Deixa mais curto, em 3 linhas."</li>
+            <li>"Refaz com um tom mais alegre."</li>
+          </ul>
+        `,
+        quiz: { pergunta: "Qual técnica melhora as respostas dizendo ao ChatGPT quem ele deve ser?", opcoes: ["Técnica do formato","Técnica do papel (role)","Técnica da lista","Técnica da tradução"], correta: 1, ok: "✅ Correto! Dar um papel ao ChatGPT (\"Você é um médico...\", \"Você é um professor...\") melhora muito a qualidade das respostas.", err: "❌ A técnica do papel (role) consiste em dizer ao ChatGPT quem ele deve ser para responder melhor. Ex: \"Você é um advogado especializado em...\"" }
+      },
+      {
+        titulo: "Prompts prontos para o dia a dia",
+        sub: "Uma biblioteca de prompts que você pode usar hoje mesmo",
+        emoji: "📚",
+        duracao: "10 min",
+        videoId: "",
+        conteudo: `
+          <h3>Copie, cole e adapte!</h3>
+          <p>Estes são prompts testados que funcionam muito bem. Basta copiar, adaptar com seus detalhes e enviar ao ChatGPT.</p>
+          <h3>Para comunicação</h3>
+          <div class="prompt-box"><span class="prompt-label">E-MAIL FORMAL</span>"Escreva um e-mail formal para [destinatário] sobre [assunto]. Tom respeitoso. Máximo 3 parágrafos. Assine como [seu nome]."</div>
+          <div class="prompt-box"><span class="prompt-label">MENSAGEM DE WHATSAPP</span>"Escreva uma mensagem de WhatsApp curta e carinhosa para [pessoa] sobre [assunto]. Tom informal e afetuoso."</div>
+          <h3>Para aprender</h3>
+          <div class="prompt-box"><span class="prompt-label">EXPLICAÇÃO SIMPLES</span>"Explique [assunto] de forma muito simples, como se eu tivesse 60 anos e nunca tivesse ouvido falar nisso. Use analogias do cotidiano."</div>
+          <h3>Para saúde</h3>
+          <div class="prompt-box"><span class="prompt-label">ENTENDER MEDICAMENTO</span>"O médico me receitou [nome do remédio]. Me explique em linguagem simples: para que serve, como tomar e quais os efeitos colaterais mais comuns."</div>
+          <div class="destaque">⚠️ Lembre-se: o ChatGPT complementa, não substitui médicos, advogados e outros profissionais. Sempre consulte um especialista para decisões importantes.</div>
+        `,
+        quiz: { pergunta: "O que você deve fazer se a primeira resposta do ChatGPT não ficou boa?", opcoes: ["Fechar o app e desistir","Aceitar mesmo sem gostar","Pedir para refazer com instruções mais específicas","Criar uma nova conta"], correta: 2, ok: "✅ Exato! Você pode pedir ao ChatGPT para refazer, simplificar, melhorar ou mudar o tom quantas vezes quiser!", err: "❌ O ChatGPT pode refazer a resposta quantas vezes você precisar! Basta pedir: \"Pode simplificar?\" ou \"Refaz de outra forma.\"" }
+      }
+    ]
+  },
+  {
+    titulo: "🌟 Módulo Bônus — Casos Práticos",
+    descricao: "Situações reais do dia a dia onde a IA vai transformar sua vida",
+    bonus: true,
+    aulas: [
+      {
+        titulo: "ChatGPT na saúde e bem-estar",
+        sub: "Como usar a IA para entender melhor sua saúde",
+        emoji: "💊",
+        duracao: "9 min",
+        videoId: "",
+        conteudo: `
+          <h3>A IA como aliada da saúde</h3>
+          <p>O ChatGPT pode ser um excelente auxiliar para entender informações de saúde — sempre como complemento, nunca como substituto do médico.</p>
+          <h3>O que você pode fazer</h3>
+          <ul>
+            <li>Entender receitas médicas em linguagem simples</li>
+            <li>Pesquisar sintomas para chegar mais informado ao médico</li>
+            <li>Criar diários de saúde e rotinas de bem-estar</li>
+            <li>Entender exames laboratoriais</li>
+            <li>Criar cardápios saudáveis personalizados</li>
+          </ul>
+          <div class="prompt-box"><span class="prompt-label">PROMPT ÚTIL</span>"Meu médico pediu um exame chamado [nome do exame]. Pode me explicar de forma simples o que este exame avalia e o que devo fazer para me preparar?"</div>
+          <div class="destaque">🏥 Use o ChatGPT para chegar às consultas mais informado e com melhores perguntas para o médico. Isso melhora muito a qualidade do atendimento.</div>
+        `,
+        quiz: { pergunta: "Como usar o ChatGPT de forma responsável para saúde?", opcoes: ["Substituir completamente o médico","Tratar doenças seguindo as orientações da IA","Como complemento: entender informações e chegar mais informado ao médico","Comprar remédios baseado no que a IA recomendar"], correta: 2, ok: "✅ Perfeito! O ChatGPT é um ótimo auxiliar para entender sua saúde, mas nunca substitui a consulta médica.", err: "❌ O ChatGPT deve ser usado como complemento — para entender informações e chegar mais preparado ao médico, nunca para substituí-lo." }
+      },
+      {
+        titulo: "ChatGPT para família e memórias",
+        sub: "Use a IA para criar memórias lindas com quem você ama",
+        emoji: "👨‍👩‍👧",
+        duracao: "8 min",
+        videoId: "",
+        conteudo: `
+          <h3>Criando memórias com IA</h3>
+          <p>Uma das aplicações mais emocionantes do ChatGPT é ajudar a preservar e criar memórias familiares.</p>
+          <h3>Ideias para a família</h3>
+          <div class="prompt-box"><span class="prompt-label">HISTÓRIA DA FAMÍLIA</span>"Me ajude a escrever a história da nossa família. Somos de [cidade], meus pais se chamavam [nomes], e nossa família tem estas tradições: [liste]. Escreva de forma emocionante para guardar de memória."</div>
+          <div class="prompt-box"><span class="prompt-label">CARTA PARA OS NETOS</span>"Escreva uma carta emocionante de avó/avô para os netos sobre os valores mais importantes da vida, baseado nestas experiências que vivi: [conte suas experiências]."</div>
+          <div class="prompt-box"><span class="prompt-label">HISTÓRIA INFANTIL</span>"Crie uma história infantil personalizada para meu neto [nome], de [idade] anos. Ele adora [interesses]. O herói da história deve se chamar [nome]."</div>
+          <div class="destaque">❤️ Essas histórias e cartas criadas com IA podem se tornar tesouros de família guardados para as próximas gerações.</div>
+        `,
+        quiz: { pergunta: "Qual dessas é uma boa forma de usar o ChatGPT com a família?", opcoes: ["Deixar a IA cuidar das crianças","Criar histórias personalizadas para os netos","Pedir à IA para substituir conversas familiares","Usar a IA para evitar interação com a família"], correta: 1, ok: "✅ Isso mesmo! Criar histórias, cartas e memórias personalizadas é uma forma linda de usar a IA para fortalecer os laços familiares.", err: "❌ A IA é uma ferramenta para potencializar as relações familiares, não substituí-las. Criar histórias para os netos é um uso incrível!" }
+      },
+      {
+        titulo: "ChatGPT para finanças pessoais",
+        sub: "Organize sua vida financeira com a ajuda da IA",
+        emoji: "💰",
+        duracao: "10 min",
+        videoId: "",
+        conteudo: `
+          <h3>IA como consultora financeira pessoal</h3>
+          <p>O ChatGPT pode ajudar a organizar e entender suas finanças pessoais de forma simples e prática.</p>
+          <h3>O que você pode fazer</h3>
+          <ul>
+            <li>Criar planilhas de controle de gastos</li>
+            <li>Entender contratos e termos financeiros</li>
+            <li>Calcular e comparar financiamentos</li>
+            <li>Criar metas e planos de economia</li>
+            <li>Entender sua declaração de imposto de renda</li>
+          </ul>
+          <div class="prompt-box"><span class="prompt-label">CONTROLE DE GASTOS</span>"Preciso organizar minhas finanças. Minha renda mensal é R$[valor]. Meus gastos fixos são: [liste]. Me ajude a criar um orçamento mensal e diga onde posso economizar."</div>
+          <div class="prompt-box"><span class="prompt-label">ENTENDER CONTRATO</span>"Tenho este trecho de contrato que não entendi: [cole o trecho]. Pode me explicar em linguagem simples o que significa e se há algo que devo me preocupar?"</div>
+          <div class="destaque">⚠️ Para investimentos e decisões financeiras importantes, sempre consulte um profissional certificado. O ChatGPT é ótimo para organização e entendimento, não para aconselhamento financeiro profissional.</div>
+        `,
+        quiz: { pergunta: "Para qual tarefa financeira o ChatGPT é mais indicado?", opcoes: ["Garantir lucro em investimentos","Criar um orçamento pessoal organizado","Prever o futuro da economia","Movimentar dinheiro automaticamente"], correta: 1, ok: "✅ Correto! Organizar orçamentos, entender contratos e planejar gastos são usos excelentes do ChatGPT para finanças.", err: "❌ O ChatGPT é ótimo para organizar finanças pessoais — criar orçamentos, entender contratos e planejar economias." }
+      }
+    ]
+  }
+];
+
+// ===== ESTADO =====
+let nomeUsuario = '';
+let aulaAtualIdx = { modulo: 0, aula: 0 };
+let aulasCompletas = new Set();
+let quizRespondido = false;
+const TOTAL_AULAS = modulos.reduce((t, m) => t + m.aulas.length, 0);
+
+// ===== UTILS =====
+function mostrarTela(id) {
+  document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+  document.getElementById(id).classList.add('ativa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function mascaraWpp(input) {
+  let v = input.value.replace(/\D/g, '').substring(0, 11);
+  if (!v) { input.value = ''; return; }
+  if (v.length <= 2) v = `(${v}`;
+  else if (v.length <= 6) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+  else if (v.length <= 10) v = `(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`;
+  else v = `(${v.slice(0,2)}) ${v.slice(2,3)} ${v.slice(3,7)}-${v.slice(7)}`;
+  input.value = v;
+}
+
+function chaveAula(m, a) { return `${m}-${a}`; }
+
+// ===== CADASTRO =====
+async function iniciarCurso() {
+  const nome = document.getElementById('inputNome').value.trim();
+  const wpp = document.getElementById('inputWhatsapp').value.trim();
+  if (!nome) { alert('Por favor, informe seu nome 😊'); return; }
+  if (!wpp || wpp.length < 8) { alert('Por favor, informe seu WhatsApp 📱'); return; }
+  nomeUsuario = nome;
+  const btn = document.getElementById('btnCadastro');
+  btn.textContent = 'Salvando... ⏳';
+  btn.disabled = true;
+  await salvarLead(nome, wpp);
+  btn.textContent = 'Quero aprender agora →';
+  btn.disabled = false;
+  document.getElementById('topoUsuario').textContent = `Olá, ${nome.split(' ')[0]}! 👋`;
+  document.getElementById('topoUsuario').classList.add('visivel');
+  renderizarTrilha();
+  mostrarTela('tela-trilha');
+}
+
+async function salvarLead(nome, wpp) {
+  const URL_SHEETS = 'https://script.google.com/macros/s/AKfycby8c1mZQBzZvHCRu6gc5XsG4UocXgBjmfyGcKzCI9nG6TAozZDXrhN0VhWK6aLId2uwBA/exec';
+  try {
+    const params = '?nome=' + encodeURIComponent(nome) + '&whatsapp=' + encodeURIComponent(wpp);
+    await fetch(URL_SHEETS + params, { method: 'GET', mode: 'no-cors' });
+  } catch (e) { console.warn('Sheets:', e); }
+  const leads = JSON.parse(localStorage.getItem('leads_chatgpt40') || '[]');
+  leads.push({ nome, wpp, data: new Date().toISOString() });
+  localStorage.setItem('leads_chatgpt40', JSON.stringify(leads));
+}
+
+// ===== TRILHA =====
+function renderizarTrilha() {
+  const primeiroNome = nomeUsuario.split(' ')[0];
+  document.getElementById('trilhaOla').textContent = `Olá, ${primeiroNome}! Continue aprendendo 🚀`;
+  atualizarProgresso();
+  const body = document.getElementById('trilhaBody');
+  body.innerHTML = '';
+
+  modulos.forEach((mod, mi) => {
+    const concluidasMod = mod.aulas.filter((_, ai) => aulasCompletas.has(chaveAula(mi, ai))).length;
+    const bloco = document.createElement('div');
+    bloco.className = 'modulo-bloco';
+    bloco.innerHTML = `
+      <div class="modulo-titulo">
+        <div class="modulo-num">${mi + 1}</div>
+        <div class="modulo-info">
+          <h2>${mod.titulo}</h2>
+          <p>${mod.descricao}</p>
+        </div>
+        <div class="modulo-badge${mod.bonus ? ' bonus' : ''}">${concluidasMod}/${mod.aulas.length} aulas</div>
+      </div>
+      <div class="netflix-row" id="row-${mi}"></div>
+    `;
+    body.appendChild(bloco);
+
+    const row = document.getElementById(`row-${mi}`);
+    mod.aulas.forEach((aula, ai) => {
+      const chave = chaveAula(mi, ai);
+      const concluida = aulasCompletas.has(chave);
+      // Desbloqueia primeira aula de cada módulo ou se anterior concluída
+      const aulaAnteriorGlobal = obterAulaAnterior(mi, ai);
+      const bloqueada = aulaAnteriorGlobal !== null && !aulasCompletas.has(aulaAnteriorGlobal);
+
+      const card = document.createElement('div');
+      card.className = `aula-card${concluida ? ' concluida' : ''}${bloqueada ? ' bloqueada' : ''}`;
+      card.innerHTML = `
+        <div class="card-thumb" style="background:${corModulo(mi)}">
+          <div class="card-thumb-emoji">${aula.emoji}</div>
+          <div class="card-thumb-num">Aula ${ai + 1}</div>
+          <div class="card-thumb-play"><div class="play-btn">▶</div></div>
+          <div class="card-check">✓</div>
+          ${bloqueada ? '<div class="card-lock">🔒</div>' : ''}
+        </div>
+        <div class="card-body">
+          <h3>${aula.titulo}</h3>
+          <p>${aula.sub}</p>
+          <div class="card-duracao">🕐 ${aula.duracao}</div>
+        </div>
+      `;
+      if (!bloqueada) card.onclick = () => abrirAula(mi, ai);
+      row.appendChild(card);
+    });
+  });
+}
+
+function corModulo(mi) {
+  const cores = [
+    'linear-gradient(135deg,#1b4332,#2D6A4F)',
+    'linear-gradient(135deg,#1a3a5c,#2563a8)',
+    'linear-gradient(135deg,#4a1942,#9333a8)',
+    'linear-gradient(135deg,#7c2d12,#c2410c)'
+  ];
+  return cores[mi % cores.length];
+}
+
+function obterAulaAnterior(mi, ai) {
+  if (mi === 0 && ai === 0) return null;
+  if (ai > 0) return chaveAula(mi, ai - 1);
+  return chaveAula(mi - 1, modulos[mi - 1].aulas.length - 1);
+}
+
+function atualizarProgresso() {
+  const feitas = aulasCompletas.size;
+  const pct = Math.round((feitas / TOTAL_AULAS) * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progTexto').textContent = `${feitas} de ${TOTAL_AULAS} aulas concluídas — ${pct}% completo`;
+}
+
+// ===== AULA =====
+function abrirAula(mi, ai) {
+  aulaAtualIdx = { modulo: mi, aula: ai };
+  quizRespondido = false;
+  const mod = modulos[mi];
+  const aula = mod.aulas[ai];
+
+  document.getElementById('aulaBreadcrumb').innerHTML = `Módulo ${mi + 1} → <strong>${aula.titulo}</strong>`;
+  document.getElementById('aulaTitulo').textContent = aula.titulo;
+  document.getElementById('aulaSub').textContent = aula.sub;
+  document.getElementById('aulaConteudo').innerHTML = aula.conteudo;
+
+  // Vídeo
+  const vc = document.getElementById('videoContainer');
+  if (aula.videoId) {
+    vc.innerHTML = `<iframe src="https://www.youtube.com/embed/${aula.videoId}?rel=0&modestbranding=1" allowfullscreen></iframe>`;
+  } else {
+    vc.innerHTML = `
+      <div class="video-placeholder">
+        <div class="emoji-big">${aula.emoji}</div>
+        <h3>${aula.titulo}</h3>
+        <p>O vídeo desta aula estará disponível em breve. Acompanhe o conteúdo em texto abaixo enquanto isso!</p>
+        <div class="badge-em-breve">📹 Vídeo em breve</div>
+      </div>`;
+  }
+
+  // Quiz
+  const quiz = aula.quiz;
+  document.getElementById('quizPergunta').textContent = quiz.pergunta;
+  const ops = document.getElementById('quizOpcoes');
+  ops.innerHTML = '';
+  quiz.opcoes.forEach((op, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-op';
+    btn.textContent = op;
+    btn.onclick = () => responderQuiz(i, quiz, btn);
+    ops.appendChild(btn);
+  });
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('btnProximo').classList.remove('visivel');
+
+  // Label botão próximo
+  const isUltima = mi === modulos.length - 1 && ai === mod.aulas.length - 1;
+  document.getElementById('btnProximo').textContent = isUltima ? 'Concluir curso 🎉' : 'Próxima aula →';
+
+  mostrarTela('tela-aula');
+}
+
+function responderQuiz(escolha, quiz, btnClicado) {
+  if (quizRespondido) return;
+  quizRespondido = true;
+  document.querySelectorAll('.quiz-op').forEach(b => b.disabled = true);
+  const fb = document.getElementById('quizFeedback');
+  if (escolha === quiz.correta) {
+    btnClicado.classList.add('correta');
+    fb.textContent = quiz.ok;
+    fb.className = 'quiz-feedback acerto';
+  } else {
+    btnClicado.classList.add('errada');
+    document.querySelectorAll('.quiz-op')[quiz.correta].classList.add('correta');
+    fb.textContent = quiz.err;
+    fb.className = 'quiz-feedback erro';
+  }
+  const chave = chaveAula(aulaAtualIdx.modulo, aulaAtualIdx.aula);
+  aulasCompletas.add(chave);
+  document.getElementById('btnProximo').classList.add('visivel');
+}
+
+function proximaAula() {
+  const { modulo: mi, aula: ai } = aulaAtualIdx;
+  const isUltimaAula = ai === modulos[mi].aulas.length - 1;
+  const isUltimoModulo = mi === modulos.length - 1;
+  if (isUltimaAula && isUltimoModulo) {
+    mostrarConclusao();
+  } else if (isUltimaAula) {
+    voltarTrilha();
+  } else {
+    abrirAula(mi, ai + 1);
+  }
+}
+
+function voltarTrilha() {
+  renderizarTrilha();
+  mostrarTela('tela-trilha');
+}
+
+function mostrarConclusao() {
+  const primeiroNome = nomeUsuario.split(' ')[0];
+  document.getElementById('concTitulo').textContent = `Parabéns, ${primeiroNome}! 🎉`;
+  mostrarTela('tela-conclusao');
+}
+
+function irWhatsApp() {
+  const msg = encodeURIComponent(`Olá! Me chamo ${nomeUsuario} e acabei de concluir o ChatGPT 40+. Quero entrar no grupo! 😊`);
+  window.open(`https://wa.me/5500000000000?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
